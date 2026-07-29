@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teen Mental Health Prediction</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:700px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#2c3e50;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:15px;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border-radius:5px;
+            border:1px solid #ccc;
+            font-size:15px;
+        }
+
+        button{
+            width:100%;
+            margin-top:25px;
+            padding:12px;
+            background:#3498db;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#2980b9;
+        }
+
+        .result{
+            margin-top:25px;
+            text-align:center;
+            font-size:22px;
+            color:rgb(255, 0, 0);
+            font-weight:bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Teen Mental Health Prediction</h1>
+
+<form action="/predict" method="POST">
+
+<label>Age</label>
+<input type="number" name="age" required>
+
+<label>Gender</label>
+<select name="gender">
+    <option value="0">Female</option>
+    <option value="1">Male</option>
+</select>
+
+<label>Daily Social Media Hours</label>
+<input type="number" step="0.1" name="daily_social_media_hours" required>
+
+<label>Platform Usage</label>
+<input type="number" name="platform_usage" required>
+
+<label>Sleep Hours</label>
+<input type="number" step="0.1" name="sleep_hours" required>
+
+<label>Screen Time Before Sleep</label>
+<input type="number" step="0.1" name="screen_time_before_sleep" required>
+<label>Academic Performance</label>
+<input type="number" step="0.1" name="academic_performance" required>
+
+<label>Physical Activity</label>
+<input type="number" step="0.1" name="physical_activity" required>
+
+<label>Social Interaction Level</label>
+<input type="number" name="social_interaction_level" required>
+
+<label>Stress Level</label>
+<input type="number" name="stress_level" required>
+
+<label>Anxiety Level</label>
+<input type="number" name="anxiety_level" required>
+
+<label>Addiction Level</label>
+<input type="number" name="addiction_level" required>
+
+<br><br>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if prediction %}
+<div class="result">
+    <h2>{{ prediction }}</h2>
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
